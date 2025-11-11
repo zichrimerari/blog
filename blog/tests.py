@@ -40,6 +40,9 @@ class BlogTests(TestCase):
 										kwargs={"pk":	self.post.pk}))
         no_response	=self.client.get("/post/100000/")
         self.assertEqual(response.status_code,	200)
-        self.assertEqual(no_response.status_code,	404)
+        self.assertEqual(no_response.status_code,404)
         self.assertContains(response,	"a good title")
-        self.assertTemplateUsed(response,	"post_detail.html" )  
+        self.assertTemplateUsed(response,	"post_detail.html" )
+
+        self.assertTemplateUsed(response,"post_detail.html")  
+        
